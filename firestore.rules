@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Stylists collection (public read for display, public write for seeding/availability toggle)
+    match /stylists/{stylistId} {
+      allow read, write: if true;
+    }
+
+    // Services collection (public read for display, public write for admin modification)
+    match /services/{serviceId} {
+      allow read, write: if true;
+    }
+
+    // Bookings collection (public read/write for guest session booking creation/retrieval)
+    match /bookings/{bookingId} {
+      allow read, write: if true;
+    }
+
+    // Reminders collection (public read/write for interactive simulated reminders)
+    match /reminders/{reminderId} {
+      allow read, write: if true;
+    }
+  }
+}

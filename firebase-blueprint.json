@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "Stylist": {
+      "title": "Stylist",
+      "description": "Stylist representation in Maison de Beauté",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "rating": { "type": "number" },
+        "bio": { "type": "string" },
+        "specialties": { "type": "array" },
+        "image": { "type": "string" },
+        "availableSlots": { "type": "array" },
+        "isAvailable": { "type": "boolean" }
+      },
+      "required": ["id", "name", "role", "rating", "bio", "specialties", "image", "availableSlots", "isAvailable"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Details of salon bookings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "serviceId": { "type": "string" },
+        "serviceName": { "type": "string" },
+        "stylistId": { "type": "string" },
+        "stylistName": { "type": "string" },
+        "date": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "status": { "type": "string" },
+        "attendanceStatus": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "paymentTiming": { "type": "string" },
+        "paymentStatus": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["customerName", "customerEmail", "customerPhone", "serviceId", "serviceName", "stylistId", "stylistName", "date", "timeSlot", "status", "attendanceStatus", "createdAt"]
+    },
+    "Reminder": {
+      "title": "Reminder",
+      "description": "Simulated real-time push reminder data",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "bookingId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "serviceName": { "type": "string" },
+        "stylistName": { "type": "string" },
+        "date": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "sentAt": { "type": "number" },
+        "isRead": { "type": "boolean" },
+        "userResponse": { "type": "string" }
+      },
+      "required": ["id", "bookingId", "customerName", "serviceName", "stylistName", "date", "timeSlot", "sentAt", "isRead", "userResponse"]
+    }
+  },
+  "firestore": {
+    "stylists": {
+      "schema": "Stylist",
+      "description": "Collection of stylists"
+    },
+    "bookings": {
+      "schema": "Booking",
+      "description": "Collection of appointment bookings"
+    },
+    "reminders": {
+      "schema": "Reminder",
+      "description": "Collection of simulated real-time push reminders"
+    }
+  }
+}
